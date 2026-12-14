@@ -12,6 +12,8 @@ The AI reads the same way.
 
 Less ramble in one giant README → fewer tokens → better code.
 
+Agents can save tokens at **runtime** too: if your team prompts in Thai or another language, tell the agent in `AGENTS.md` to use **English only for chain-of-thought reasoning**. Most models reason best in English, and English thought blocks are often shorter than repeating the same logic in another script.
+
 ---
 
 ## 60-second picture (visual learners)
@@ -131,6 +133,7 @@ Put **behavior** for AI at repo root in `AGENTS.md`:
 - Open only files the task needs.
 - Do not grep every markdown file.
 - Update docs when code changes.
+- If prompts are often non-English: internal reasoning in English only; answer in the human’s language unless they ask otherwise.
 
 Cursor (and friends) can point `.cursor/rules` at that file only.
 
@@ -165,6 +168,8 @@ Do not search every markdown file.
 When code changes, update the related doc in the same change.
 
 Docs are English. Short sentences. One idea per sentence.
+
+If the human writes in another language, use English for chain-of-thought reasoning only.
 ```
 
 ### `docs/README.md` (starter)

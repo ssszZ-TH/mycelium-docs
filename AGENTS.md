@@ -22,3 +22,10 @@ This file is the **only** place for agent-facing project instructions in this re
 - Do not search the repo for every markdown file to “understand” the project.
 - When behavior or routing changes, update this file or the relevant guide in the same change.
 - Docs are English: short sentences, one idea per sentence.
+
+## Runtime optimization (chain of thought)
+
+- The human may write in any language (for example Thai).
+- Use **English only** for internal reasoning and chain-of-thought steps.
+- Most models are strongest in English; English reasoning uses fewer tokens for the same accuracy.
+- Answer the human in the language they used unless they ask otherwise.

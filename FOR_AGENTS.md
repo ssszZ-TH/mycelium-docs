@@ -34,8 +34,9 @@ flowchart TD
 4. **No nested agent files** — One `AGENTS.md` at repo root. Do not add `subdir/AGENTS.md` or duplicate `CLAUDE.md` trees.
 5. **Sync with code** — Same pull request as behavior change updates the doc that owns that fact.
 6. **Short English** — One idea per sentence. Tables for comparisons and routing.
-7. **Content naming** — Topic bodies use `UPPERCASE.md`. Folder indexes stay `README.md`.
-8. **Omit noise** — No pasted CI logs, no “I ran grep and saw…”, no duplicate summaries.
+7. **English chain of thought** — If the human’s prompt is not English, reason internally in English only. Reply in their language unless they ask otherwise. Saves tokens; most models are strongest in English.
+8. **Content naming** — Topic bodies use `UPPERCASE.md`. Folder indexes stay `README.md`.
+9. **Omit noise** — No pasted CI logs, no “I ran grep and saw…”, no duplicate summaries.
 
 ---
 
@@ -110,6 +111,8 @@ A new topic gets one new row in docs/README.md and one link from a related doc.
 When code changes, update the related doc under docs/ in the same change.
 
 Docs are English. Short sentences. One idea per sentence.
+
+If the human’s prompt is not English, reason in English only (chain of thought). Answer in their language unless they ask otherwise.
 
 Search with rg. New Python tests go in test/.
 ```
@@ -233,6 +236,18 @@ An index-guided session often reads:
 Versus opening 40 markdown files: often **10×** more text, much of it stale or duplicate.
 
 Correctness drops when stale paragraphs contradict code.
+
+### Non-English prompts and reasoning language
+
+| Surface | Language |
+|---|---|
+| Human prompt | Any (e.g. Thai, Japanese) |
+| Your hidden reasoning / CoT | English only |
+| Final answer to human | Match prompt language unless they specify |
+
+Reasoning in English is usually shorter and more reliable than mirroring the prompt language in long thought blocks.
+
+Put the same rule in each repo’s root `AGENTS.md` if teams routinely prompt in non-English locales.
 
 ---
 
