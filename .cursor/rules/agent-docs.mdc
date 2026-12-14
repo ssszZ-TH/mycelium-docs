@@ -1,0 +1,11 @@
+---
+description: Agent documentation lives in AGENTS.md, not in .cursor or .claude
+alwaysApply: true
+---
+
+# Agent documentation location
+
+- Do **not** create or expand project documentation under `.cursor/` or `.claude/`.
+- Rules here must be **thin pointers**; the canonical contract is **`AGENTS.md`** at the repository root.
+- When agent-facing instructions change, edit **`AGENTS.md`**, not new markdown under this folder.
+- At the start of work in this repo, read **`AGENTS.md`** and follow links from there only.
